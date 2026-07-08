@@ -4,6 +4,7 @@
     api_version: config.openshift.io/v1
     kind: ClusterVersion
     kubeconfig: "{{ ocloud_kubeconfig }}"
+    validate_certs: false
   register: ocloud_platform_okd_cluster_info
 
 - name: Set OKD installed release
