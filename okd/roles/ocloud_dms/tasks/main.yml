@@ -1,7 +1,7 @@
 ---
 - name: Get deployment managers
   ansible.builtin.uri:
-    url: "https://{{ ocloud_dms_host }}/o2ims-infrastructureInventory/v1/deploymentManagers/{{ ocloud_dms_deployment_mgr_id }}"
+    url: "https://{{ ocloud_dms_host }}/O2ims_infrastructureInventory/v2/deploymentManagers/{{ ocloud_dms_deployment_mgr_id }}"
     headers:
       Authorization: "Bearer {{ ocloud_token }}"
     validate_certs: false

@@ -1,0 +1,14 @@
+config:
+  gnb-config.yml: |
+    {{ lookup('template', 'gnb-config.yml.j2') | indent(4) }}
+image:
+  repository: {{ ocloud_workload_ocudu_gnb_image_url }}
+  tag: {{ ocloud_workload_ocudu_gnb_image_tag }}
+resources:
+  limits:
+    {{ ocloud_workload_ocudu_gnb_sriov_resource }}: 1
+  requests:
+    {{ ocloud_workload_ocudu_gnb_sriov_resource }}: 1
+sriovConfig:
+  enabled: true
+  extendedResourceName: "{{ ocloud_workload_ocudu_gnb_sriov_resource }}"
