@@ -34,6 +34,24 @@
       "parentUuid": "1fd58fef_322cf73a",
       "revId": "eaa7dfc7160af55d53dd2606ccd0b5a0a6b31e8b",
       "serverId": "84e4e190-e623-4c37-9eda-58b1937c1b53"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c31eb2_a5df3c9e",
+        "filename": "okd/roles/ocloud_compliance/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002473
+      },
+      "writtenOn": "2026-12-03T19:53:25Z",
+      "side": 1,
+      "message": "Updated documentation to recommend full-file vault encryption (ansible-vault create/edit) instead of the mixed approach with encrypt_string. Simplified workflow per your feedback in PS9.",
+      "parentUuid": "1fd58fef_322cf73a",
+      "revId": "eaa7dfc7160af55d53dd2606ccd0b5a0a6b31e8b",
+      "serverId": "84e4e190-e623-4c37-9eda-58b1937c1b53"
     }
   ]
 }
