@@ -652,6 +652,7 @@ Supported sample workloads are:
 - oaicucp: OpenAirInterface CU-CP
 - oaicuup: OpenAirInterface CU-UP
 - oaidu: OpenAirInterface DU
+- ocudu_gnb: OCUDU gNB
 
 # Troubleshooting
 

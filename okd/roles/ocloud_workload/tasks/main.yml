@@ -16,3 +16,8 @@
   ansible.builtin.import_role:
     name: "ocloud_workload_oaidu"
   when: '"oaidu" in ocloud_workloads_list'
+
+- name: Deploy workload - OCUDU gNB
+  ansible.builtin.import_role:
+    name: "ocloud_workload_ocudu_gnb"
+  when: '"ocudu_gnb" in ocloud_workloads_list'
