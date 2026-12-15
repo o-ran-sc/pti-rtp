@@ -653,6 +653,7 @@ Supported sample workloads are:
 - oaicuup: OpenAirInterface CU-UP
 - oaidu: OpenAirInterface DU
 - ocudu_gnb: OCUDU gNB
+- flexric: Duranta FlexRIC
 
 # Troubleshooting
 

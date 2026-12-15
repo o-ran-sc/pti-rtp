@@ -1,0 +1,60 @@
+---
+- name: Create staging dir
+  ansible.builtin.tempfile:
+    path: "{{ lookup('env', 'HOME') }}"
+    prefix: "ocloud_workload_flexric.{{ ansible_date_time['date'] }}."
+    state: directory
+  register: ocloud_workload_flexric_staging_dir
+
+- name: Download Helm
+  ansible.builtin.get_url:
+    url: "{{ ocloud_workload_flexric_helm_url }}"
+    dest: "{{ ocloud_workload_flexric_staging_dir['path'] }}/helm-linux-amd64.tar.gz"
+
+- name: Create helm directory
+  ansible.builtin.file:
+    path: "{{ ocloud_workload_flexric_staging_dir['path'] }}/helm"
+    state: directory
+
+- name: Extract Helm
+  ansible.builtin.unarchive:
+    src: "{{ ocloud_workload_flexric_staging_dir['path'] }}/helm-linux-amd64.tar.gz"
+    dest: "{{ ocloud_workload_flexric_staging_dir['path'] }}/helm"
+    remote_src: true
+
+- name: Clone charts repo
+  ansible.builtin.git:
+    repo: "{{ ocloud_workload_flexric_repo_url }}"
+    version: "{{ ocloud_workload_flexric_repo_version }}"
+    dest: "{{ ocloud_workload_flexric_staging_dir['path'] }}/git"
+    recursive: false
+
+- name: Deploy duranta-flexric Helm chart
+  kubernetes.core.helm:
+    name: flexric
+    chart_ref: "{{ ocloud_workload_flexric_staging_dir['path'] }}/git/charts/duranta-flexric"
+    release_namespace: "{{ ocloud_workload_flexric_namespace }}"
+    create_namespace: true
+    values:
+      kubernetesDistribution: "Openshift"
+      multus:
+        enabled: "{{ ocloud_workload_flexric_multus_e2_enabled | bool }}"
+        interfaces:
+          - name: "e2"
+            hostInterface: "{{ ocloud_workload_flexric_multus_e2_interface }}"
+            ipAdd: "{{ ocloud_workload_flexric_multus_e2_ipaddr | ansible.utils.ipaddr('address') }}"
+            enabled: true
+            netmask: "{{ ocloud_workload_flexric_multus_e2_ipaddr | ansible.utils.ipaddr('prefix') }}"
+            defaultRoute: "{{ ocloud_workload_flexric_multus_e2_gateway }}"
+            type: "macvlan"
+            mode: "bridge"
+      nfimage:
+        repository: "{{ ocloud_workload_flexric_image_url }}"
+        version: "{{ ocloud_workload_flexric_image_tag }}"
+      xappDb:
+        enabled: "{{ ocloud_workload_flexric_xappdb_enabled | bool }}"
+        size: "{{ ocloud_workload_flexric_xappdb_size }}"
+        stoageClass: "{{ ocloud_workload_flexric_xappdb_storageclass }}"
+    kubeconfig: "{{ ocloud_dms_kubeconfig }}"
+    binary_path: "{{ ocloud_workload_flexric_staging_dir['path'] }}/helm/linux-amd64/helm"
+    state: present

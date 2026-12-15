@@ -21,3 +21,8 @@
   ansible.builtin.import_role:
     name: "ocloud_workload_ocudu_gnb"
   when: '"ocudu_gnb" in ocloud_workloads_list'
+
+- name: Deploy workload - Duranta FlexRIC
+  ansible.builtin.import_role:
+    name: "ocloud_workload_flexric"
+  when: '"flexric" in ocloud_workloads_list'

@@ -1,0 +1,14 @@
+---
+ocloud_workload_flexric_repo_url: "https://github.com/duranta-project/helm-charts.git"
+ocloud_workload_flexric_repo_version: "main"
+ocloud_workload_flexric_namespace: "flexric"
+ocloud_workload_flexric_helm_url: "https://get.helm.sh/helm-v3.18.2-linux-amd64.tar.gz"
+ocloud_workload_flexric_image_url: "docker.io/oaisoftwarealliance/oai-flexric"
+ocloud_workload_flexric_image_tag: "develop"
+ocloud_workload_flexric_xappdb_enabled: false
+ocloud_workload_flexric_xappdb_size: 1Gi
+ocloud_workload_flexric_xappdb_storageclass: ""
+ocloud_workload_flexric_multus_e2_enabled: false
+ocloud_workload_flexric_multus_e2_interface: "eth0"
+ocloud_workload_flexric_multus_e2_ipaddr: "192.168.85.90/24"
+ocloud_workload_flexric_multus_e2_gateway: "192.168.85.1"
