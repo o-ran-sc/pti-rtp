@@ -7,11 +7,11 @@ Currently supported Kubernetes platforms and infrastructure targets are:
 
 This automation targets the following component versions:
 
-- **OKD**: 4.22.0-okd-scos.1
-- **Stolostron**: 2.16
+- **OKD**: 4.22.0-okd-scos.10
+- **Stolostron**: 2.17
 - **CentOS Stream CoreOS (SCOS)**: 10.0
 - **OKD CLI**: stable-4.22
-- **oran-o2ims**: release-4.21
+- **oran-o2ims**: release-4.22
 
 ## Platform
 - [OKD](https://www.okd.io/)
