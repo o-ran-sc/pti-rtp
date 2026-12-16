@@ -7,11 +7,11 @@ Currently supported Kubernetes platforms and infrastructure targets are:
 
 This automation targets the following component versions:
 
-- **OKD**: 4.22.0-okd-scos.1
-- **Stolostron**: 2.16
+- **OKD**: 4.22.0-okd-scos.10
+- **Stolostron**: 2.17
 - **CentOS Stream CoreOS (SCOS)**: 10.0
 - **OKD CLI**: stable-4.22
-- **oran-o2ims**: release-4.21
+- **oran-o2ims**: release-4.22
 
 ## Platform
 - [OKD](https://www.okd.io/)
@@ -26,7 +26,7 @@ The following prerequisites must be installed on the host where the playbook wil
 ## Deployer
 
 A Linux deployer host is required from which to execute Ansible playbooks. By default, localhost is used as the deployer.
-A minimum of 2GB must be available in /tmp for generation of the installer boot image.
+A minimum of 2GB must be available in the home directory of the user running the playbooks. The ocloud_setup role creates a staging directory under $HOME in which the installer boot image is generated.
 
 ## Packages
 
