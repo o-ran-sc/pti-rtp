@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dee3d45_31ded322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002473
+      },
+      "writtenOn": "2026-12-18T16:38:04Z",
+      "side": 1,
+      "message": "+1 LGTM\n\nSolid O-Release doc update, Chris. Here are the areas I focused on. \n- All 21 roles fully documented and the template consistency across the board makes it easy to follow.\n- The disk space clarification (2GB in home dir, not /tmp) is especially helpful.\n- Spot-checked vars and defaults against the actual roles, and all checked out.\n- Security guidance on the compliance role is thorough.",
+      "revId": "63f37658e2b78076729409bbc24b133b696c62b1",
+      "serverId": "84e4e190-e623-4c37-9eda-58b1937c1b53"
+    }
+  ]
+}
